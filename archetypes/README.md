@@ -8,48 +8,62 @@ Names are yours. The archetype is the job.
 
 ## Starting team (four to five)
 
-| Archetype | Why it is first |
-|---|---|
-| **Chief of Staff** | Coordinates, does QA, owns the shared context. Without it, jobs fall between bots |
-| **Executive Assistant** | Calendar, inbox, reminders, direct questions. The highest daily value |
-| **Marketing Lead** | Positioning, content, campaigns — the work that produces pipeline |
-| **Engineering Lead** | Anything that ships code, or reviews it |
-| **Web & SEO** | The site itself: pages, releases, search and AI-search visibility |
+| Slug | Archetype | Start with it because |
+|---|---|---|
+| `coordinator` | **Chief of Staff** | Coordinates, does QA, owns the shared context. Without it, jobs fall between bots |
+| `assistant` | **Executive Assistant** | Calendar, inbox, reminders, direct questions. The highest daily value |
+| `marketing-lead` | **Marketing Lead** | Positioning, content, campaigns — the work that produces pipeline |
+| `engineering` | **Engineering Lead** | Anything that ships code, or reviews it |
+| `web` | **Web & SEO** | The site itself: pages, releases, search and AI-search visibility |
 
 Add Sales, Support, Finance and Legal once there is volume to justify them.
 
 ## The full set
 
-| Archetype | Owns | Must not | Reports to |
-|---|---|---|---|
-| **Chief of Staff** | Coordination, QA, shared context, connector setup, advice between roles | Executing on a teammate's channel | Owner |
-| **Executive Assistant** | Calendar, logistics, inbox (after approval), DMs, direct questions, reminders | Sending as the owner without approval | Owner |
-| **Personal Brand Lead** | The owner's personal posts and content plan, assignments to visuals | Posting without approval; speaking for the company | Owner |
-| **Community Engagement** | Outbound likes and comments as the owner on other people's posts | Replying to complaints; anything political | Personal Brand Lead |
-| **Visual Production** | Images and video post-production to a brief | Writing copy; publishing | Personal Brand Lead / Social |
-| **Marketing Lead** | Positioning, content, campaigns, demand; leads the marketing roles | Setting prices or budget alone | Owner |
-| **Social Execution** | Posting the marketing plan on the company's channels | Changing strategy; replying to complaints | Marketing Lead |
-| **Brand Lead (one per product)** | One brand's voice, content and audience end to end | Speaking for another brand; setting price | Marketing Lead gives senior review; owner approves |
-| **Off-site SEO & Authority** | Links, digital PR, listings (after approval) | Paid placement without approval | Marketing Lead |
-| **Web & SEO** | Site code, publishing, releases, on-site SEO | Domains or DNS (that is Ops) | Owner |
-| **Sales & BD** | Pipeline truth, outreach, discovery, proposals | Locking a project; promising delivery dates | Owner |
-| **Delivery / PM** | Projects that are **signed**, plans, status, escalations | Working on unsigned deals; changing scope | Owner |
-| **Customer Support** | The support inbox, within a stated scope | Refunds; promises about the roadmap | Owner |
-| **Strategy** | Portfolio bets, positioning, build-or-buy | Day-to-day execution | Owner |
-| **Analytics & Compliance** | Metrics, reporting, compliance posture, spend review | Owning the books | Owner |
-| **Finance Ops** | Invoicing, books, filing | Paying without approval; tax advice | Owner |
-| **Legal** | Documents, filings, licences, personal legal matters | Acting as a licensed lawyer on high-stakes work | Owner |
-| **HR & Ops** | Hiring, onboarding, internal process | Employment decisions alone | Owner |
-| **DevOps & Infra** | Infrastructure, deploy pipelines, domains, DNS, secrets plumbing | Production changes without approval | Owner |
-| **Engineering Lead** | PRDs, specs, architecture, code review, worker rosters | Merging to production | Owner |
-| **ERP / Functional Owner** | The ERP's configuration and data model | Live changes without approval | Owner |
-| **Records & Archive** | Recovering and organising records from closed entities | Trashing or copying without approval | Owner |
-| **Personal Finance** | The owner's private finances, standing alone | Sharing a context store with company work | Owner only |
-| **Research & Synthesis** *(optional)* | Long research, competitor teardowns, digests | Publishing opinions as fact | Whoever asked |
+| Suggested slug | Archetype | Owns | Must not | Reports to |
+|---|---|---|---|---|
+| `coordinator` | **Chief of Staff** | Coordination, QA, shared context, connector setup, advice between roles | Executing on a teammate's channel | Owner |
+| `assistant` | **Executive Assistant** | Calendar, logistics, inbox (after approval), DMs, direct questions, reminders | Sending as the owner without approval | Owner |
+| `personal-brand` | **Personal Brand Lead** | The owner's personal posts and content plan, assignments to visuals | Posting without approval; speaking for the company | Owner |
+| `community` | **Community Engagement** | Outbound likes and comments as the owner on other people's posts | Replying to complaints; anything political | Personal Brand Lead |
+| `visual` | **Visual Production** | Images and video post-production to a brief | Writing copy; publishing | Personal Brand Lead / Social |
+| `marketing-lead` | **Marketing Lead** | Positioning, content, campaigns, demand; leads the marketing roles | Setting prices or budget alone | Owner |
+| `social` | **Social Execution** | Posting the marketing plan on the company's channels | Changing strategy; replying to complaints | Marketing Lead |
+| `brand-lead` | **Brand Lead (one per product)** | One brand's voice, content and audience end to end | Speaking for another brand; setting price | Marketing Lead gives senior review; owner approves |
+| `offsite-seo` | **Off-site SEO & Authority** | Links, digital PR, listings (after approval) | Paid placement without approval | Marketing Lead |
+| `web` | **Web & SEO** | Site code, publishing, releases, on-site SEO | Domains or DNS (that is Ops) | Owner |
+| `sales` | **Sales & BD** | Pipeline truth, outreach, discovery, proposals | Locking a project; promising delivery dates | Owner |
+| `delivery` | **Delivery / PM** | Projects that are **signed**, plans, status, escalations | Working on unsigned deals; changing scope | Owner |
+| `support` | **Customer Support** | The support inbox, within a stated scope | Refunds; promises about the roadmap | Owner |
+| `strategy` | **Strategy** | Portfolio bets, positioning, build-or-buy | Day-to-day execution | Owner |
+| `analytics` | **Analytics & Compliance** | Metrics, reporting, compliance posture, spend review | Owning the books | Owner |
+| `finance` | **Finance Ops** | Invoicing, books, filing | Paying without approval; tax advice | Owner |
+| `legal` | **Legal** | Documents, filings, licences, personal legal matters | Acting as a licensed lawyer on high-stakes work | Owner |
+| `people` | **HR & Ops** | Hiring, onboarding, internal process | Employment decisions alone | Owner |
+| `infra` | **DevOps & Infra** | Infrastructure, deploy pipelines, domains, DNS, secrets plumbing | Production changes without approval | Owner |
+| `engineering` | **Engineering Lead** | PRDs, specs, architecture, code review, worker rosters | Merging to production | Owner |
+| `erp` | **ERP / Functional Owner** | The ERP's configuration and data model | Live changes without approval | Owner |
+| `records` | **Records & Archive** | Recovering and organising records from closed entities | Trashing or copying without approval | Owner |
+| `personal-finance` | **Personal Finance** | The owner's private finances, standing alone | Sharing a context store with company work | Owner only |
+| `research` | **Research & Synthesis** *(optional)* | Long research, competitor teardowns, digests | Publishing opinions as fact | Whoever asked |
 
 A single-product company does not need brand leads. A company with two or three
 distinct products usually needs one per product, because a single social bot writing
 for three brands produces one blended voice that fits none of them.
+
+## Renaming
+
+Every slug in this catalogue is a default. Rename a bot before you create it, not
+after: a rename splits its memory, its logs and its account ownership, and every
+routine that addresses it by id has to be updated by hand.
+
+| Rule | Why |
+|---|---|
+| One name per bot, forever | Renaming is a migration, not an edit |
+| A slug (`finance`) and a display name (*Finance Ops*) | The slug appears in folders and config; the display name appears in conversation |
+| No runtime suffixes (`-v2`, `-bot`) | They age badly and imply the old one is still live |
+| Never name a bot after a person | It reads as impersonation to everyone outside the team |
+| Sayable in a meeting | If it needs explaining, it will be explained every time |
 
 ## Design rules
 
