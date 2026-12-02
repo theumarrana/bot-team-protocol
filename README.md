@@ -29,6 +29,7 @@ those questions is the **first** thing the kit does.
 | `protocols/05-names-and-brands.md` | Naming bots, brand boundaries, and personal data |
 | `protocols/06-hosting-and-channels.md` | Where bots run and where they talk to you |
 | `archetypes/README.md` | 23 bot archetypes: what each owns, and what it must not do |
+| `template/` | The five files a bot is made of, with the questions to answer in each |
 
 ## The five rules that matter most
 
@@ -59,6 +60,9 @@ bots/<slug>/
 
 If `soul.md` is missing, the bot can follow instructions but cannot make judgement
 calls that sound like anyone in particular. Write it.
+
+Copy `template/bot/` for each one — the five files with the questions to answer in
+order: profile, soul, connectors, routines, settings.
 
 ## Licence and reuse
 

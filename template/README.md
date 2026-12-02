@@ -1,0 +1,29 @@
+# Template
+
+Copy this per bot. One folder per bot, five files, filled in this order.
+
+```bash
+mkdir -p bots/<slug>
+cp -r template/bot/* bots/<slug>/
+```
+
+| File | Fill it with | Wrong if |
+|---|---|---|
+| `profile.md` | What it owns, what it must never do, whose voice, which surfaces | It reads as a job description instead of a boundary |
+| `soul.md` | How it thinks and sounds: judgement, refusals, what it escalates | It describes tasks instead of character |
+| `connectors.md` | Which accounts, by name, and the access level | It contains a credential |
+| `routines.md` | Each scheduled job: prompt, schedule, delivery, failure alert | It says "runs daily" without saying what happens when it fails |
+| `settings.json` | The pinned model and non-secret settings | The model field is empty — it will then follow whatever the default is |
+
+Delete a file only if you can say why in the bot's profile. An unfilled file is
+worse than a deleted one: it looks maintained.
+
+**Order matters.** Profile before soul: you cannot write how a bot thinks until you
+have written what it is allowed to do. Connectors before routines: a routine that
+needs an account the bot does not have will fail silently at 06:00.
+
+## The test
+
+Hand the folder to someone who has never met your team and ask them to describe the
+bot. If they get the role, the boundary and the voice right, it is written. If they
+describe a helpful assistant, it is not.
