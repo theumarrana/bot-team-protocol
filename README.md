@@ -1,70 +1,211 @@
-# Bot team protocol — generic kit
+# Bot team protocol
 
-A complete, brand-neutral protocol for running a team of AI bots that act on
-behalf of one person and their company: who does what, what requires approval,
-which model does which work, and how the accounts are wired.
+A free, organisation-free protocol for running a **team of AI bots** that act for
+one person and their company: who does what, what needs approval, which model does
+which work, and how the accounts are wired.
 
-Written to be handed over. Nothing here names a company, a person, or an account.
-Every organisation-specific fact is a question, not an assumption — and asking
-those questions is the **first** thing the kit does.
+Download it, answer the intake, and you have a working team — not a pile of
+prompts. Nothing in this repository names a company, a person, an account or a
+machine. Every specific is a question, and asking those questions is the first
+thing the kit does.
 
-## Start here
+## The problem it solves
 
-1. Read `INTAKE.md`. It is the questionnaire.
-2. Answer it, in writing, before creating a single bot.
-3. `protocols/01-intake-gate.md` explains why nothing should happen first, and what
-   to do when an answer is missing.
-4. Then read the rest of `protocols/`, pick your bots from
-   `archetypes/README.md`, and build.
+Most bot setups fail the same way. A bot is given broad access, no boundaries and a
+plausible-sounding brief, so it fills the gaps with invention — a company it assumes
+you are, an audience it assumes you want — and then acts on all of it with total
+confidence. The output reads well, which is why nobody catches it for weeks.
 
-## What this kit contains
+This kit closes that gap in three ways: **intake before implementation**, **an
+explicit "must not" for every bot**, and **a named approval for anything that
+sends, posts or pays**.
+
+## Who it is for
+
+- A company running several bots on a bot platform (Grok Bot shaped: each bot has a
+  profile, a soul, connectors and routines).
+- A founder with one company brand and one personal brand, where the two must never
+  be mixed.
+- Anyone who already has bots and no written rules for them.
+
+It is not a framework, a library or a hosted service. It is a protocol plus
+templates, and it works with whatever models you already have.
+
+## What it does — and does not
+
+| It does | It does not |
+|---|---|
+| Define 24 bot roles with owned outcomes and hard limits | Write your marketing copy or run your social accounts for you |
+| Ask the questions that prevent invented facts | Assume your brand, audience or competitors |
+| Set a per-action approval list | Replace your judgement on what to publish |
+| Route work by model family and require independent review | Require a specific vendor or subscription |
+| Give you a file layout each bot is built from | Ship a runtime, an SDK or an API |
+
+## The bots available
+
+Twenty-four roles. **Start with four or five.** A team built to full size on day
+one is a team of idle bots holding credentials.
+
+Defaults below are placeholder slugs — rename them freely (§ Naming your bots).
+
+### Coordination
+
+| Slug | Role | Owns | Add it when |
+|---|---|---|---|
+| `coordinator` | Chief of Staff | Coordination, QA, shared context, connector setup, advice between roles | Always — it is the one that stops work falling between bots |
+| `assistant` | Executive Assistant | Calendar, logistics, inbox after approval, direct questions, reminders | You have more than a handful of meetings a week |
+
+### Brand and content
+
+| Slug | Role | Owns | Add it when |
+|---|---|---|---|
+| `personal-brand` | Personal Brand Lead | The owner's personal posts and content plan | The owner has a personal brand separate from the company |
+| `community` | Community Engagement | Outbound comments and engagement as the owner | The personal brand needs active participation, not just posting |
+| `visual` | Visual Production | Images and video to a brief | You publish visuals more than occasionally |
+| `brand-lead` | Brand Lead (one per product) | One product's voice, content and audience end to end | You have two or more distinct products that need different voices |
+
+### Marketing
+
+| Slug | Role | Owns | Add it when |
+|---|---|---|---|
+| `marketing-lead` | Marketing Lead | Positioning, content, campaigns, demand; leads the marketing roles | Marketing is a standing function, not an occasional project |
+| `social` | Social Execution | Posting the plan on the company's channels | You post on more than one channel regularly |
+| `offsite-seo` | Off-site SEO and Authority | Links, digital PR, listings after approval | Search or AI-answer visibility matters |
+| `web` | Web and SEO | Site code, publishing, releases, on-site SEO | You own your website |
+| `research` | Research and Synthesis | Long research, competitor teardowns, digests | You make decisions that need external evidence |
+
+### Revenue
+
+| Slug | Role | Owns | Add it when |
+|---|---|---|---|
+| `sales` | Sales and BD | Pipeline truth, outreach, discovery, proposals | You sell anything with a conversation in it |
+| `delivery` | Delivery and PM | Signed projects: plans, status, escalations | You have more than one active client project |
+| `support` | Customer Support | The support inbox, within a stated scope | Customers email you |
+
+### Back office
+
+| Slug | Role | Owns | Add it when |
+|---|---|---|---|
+| `strategy` | Strategy | Portfolio bets, positioning, build-or-buy | You are deciding what to do next, not just executing |
+| `analytics` | Analytics and Compliance | Metrics, reporting, compliance posture, spend review | You have numbers worth watching monthly |
+| `finance` | Finance Ops | Invoicing, books, filing | Money moves regularly |
+| `legal` | Legal | Documents, filings, licences, personal legal matters | Contracts and filings are a recurring chore |
+| `people` | HR and Ops | Hiring, onboarding, internal process | You have a team to run |
+| `records` | Records and Archive | Recovering and organising records from closed entities | You have history to keep straight |
+| `personal-finance` | Personal Finance | The owner's private finances, standing alone | You want personal money handled separately from company money |
+
+### Engineering
+
+| Slug | Role | Owns | Add it when |
+|---|---|---|---|
+| `engineering` | Engineering Lead | PRDs, specs, architecture, code review | You ship software |
+| `infra` | DevOps and Infra | Infrastructure, deploy pipelines, domains, DNS, secrets plumbing | You run production infrastructure |
+| `erp` | ERP Functional Owner | ERP configuration and data model | You run an ERP |
+
+Full detail — what each owns, what each **must not** do, and who it reports to —
+is in [`archetypes/README.md`](archetypes/README.md).
+
+## How it works
+
+```text
+INTAKE  →  team of bots  →  routines  →  approvals  →  done
+  │            │               │            │
+  │            │               │            └── anything that sends, posts or pays
+  │            │               └── scheduled work with a failure path
+  │            └── one folder per bot, five files
+  └── questions before anything is built
+```
+
+1. **Intake.** [`INTAKE.md`](INTAKE.md) asks about your company, personal brand,
+   team, surfaces, data rules, approvals, platforms and review. Nothing is built
+   until the hard-floor sections are answered.
+2. **Choose and name your bots** from the table above.
+3. **Build each one** from [`template/bot/`](template/bot/) — five files.
+4. **Connect accounts** by name, never by secret. The owner signs in.
+5. **Add routines** only for work that genuinely repeats, each with a schedule, a
+   delivery target, a failure alert and a kill switch.
+
+## Quick start
+
+```bash
+git clone https://github.com/theumarrana/bot-team-protocol.git
+cd bot-team-protocol
+
+# 1. Answer the questionnaire, in your own document
+$EDITOR INTAKE.md
+
+# 2. Create your first bot
+mkdir -p bots/coordinator
+cp -r template/bot/* bots/coordinator/
+
+# 3. Fill it in — profile before soul, connectors before routines
+$EDITOR bots/coordinator/profile.md
+```
+
+Then read [`protocols/02-operating-rules.md`](protocols/02-operating-rules.md) before
+you give any bot an account.
+
+## Naming your bots
+
+The slugs above are defaults, chosen to be obvious rather than clever. Rename them.
+
+- **One name per bot, forever.** Renaming splits memory, logs and account ownership.
+- **A slug and a display name.** `finance` in folders and config; *Finance Ops* in
+  conversation.
+- **No runtime suffixes.** `marketing-v2` ages badly; `marketing` does not.
+- **Never name a bot after a person** — including the owner. It reads as
+  impersonation to everyone outside the team.
+- **Pick names you can say in a meeting** without explaining them.
+
+If you rename, update the bot's folder, its `profile.md`, and anything that
+addresses it by id. Full guidance: [`protocols/05-names-and-brands.md`](protocols/05-names-and-brands.md).
+
+## Built for Grok Bot
+
+The kit assumes a platform where each bot has a **profile**, a **soul**, a set of
+**connectors** and a set of **routines** — the model Grok Bot uses. The five files
+in `template/bot/` map onto that directly:
+
+| File | Grok Bot equivalent |
+|---|---|
+| `profile.md` | The bot's profile description: role, ownership, limits |
+| `soul.md` | The bot's soul — voice, judgement, refusals |
+| `connectors.md` | Which accounts the bot can reach, and at what access level |
+| `routines.md` | The routines and their prompts, schedules and delivery |
+| `settings.json` | Non-secret settings, including the pinned model |
+
+Any platform with those four concepts can use this unchanged. Anything that has
+only a system prompt loses the boundaries, which is the part worth keeping.
+
+## Safety model
+
+Five rules carry most of the value:
+
+1. **Intake before implementation.** An unanswered intake does not produce a
+   cautious bot; it produces a confident one.
+2. **Bots are managers, not labourers.** They hold decisions, approvals and logins.
+   Sub-agents do research and drafting, and never receive credentials.
+3. **Nothing sends, posts, pays, deletes, merges or deploys without an explicit
+   yes** for that specific action.
+4. **A reviewer must be a different model family from the author.** A second session
+   of the same model is not a review.
+5. **Secrets are references, never content.**
+
+## Contents
 
 | Path | Purpose |
 |---|---|
-| `INTAKE.md` | The questionnaire: company, personal brand, team, surfaces, data rules, approvals, platforms, hosting |
-| `protocols/01-intake-gate.md` | The rule that nothing is created, connected or scheduled before intake is answered |
-| `protocols/02-operating-rules.md` | Standing rules, what needs approval, and how work is released |
-| `protocols/03-connectors-and-credentials.md` | Account wiring, credential hygiene, who holds which login |
-| `protocols/04-model-routing.md` | Which model does which work, and the independence rule for review |
-| `protocols/05-names-and-brands.md` | Naming bots, brand boundaries, and personal data |
-| `protocols/06-hosting-and-channels.md` | Where bots run and where they talk to you |
-| `archetypes/README.md` | 23 bot archetypes: what each owns, and what it must not do |
-| `template/` | The five files a bot is made of, with the questions to answer in each |
+| [`INTAKE.md`](INTAKE.md) | The questionnaire, and what breaks if a section is skipped |
+| [`protocols/01-intake-gate.md`](protocols/01-intake-gate.md) | The rule that nothing is built before intake |
+| [`protocols/02-operating-rules.md`](protocols/02-operating-rules.md) | Standing rules, approvals, draft → reviewed → released |
+| [`protocols/03-connectors-and-credentials.md`](protocols/03-connectors-and-credentials.md) | Account wiring, credential hygiene, data locality |
+| [`protocols/04-model-routing.md`](protocols/04-model-routing.md) | Route by work type; independent review |
+| [`protocols/05-names-and-brands.md`](protocols/05-names-and-brands.md) | Naming, brand boundaries, personal data |
+| [`protocols/06-hosting-and-channels.md`](protocols/06-hosting-and-channels.md) | Hosts, channels, allowlists, shared context |
+| [`archetypes/README.md`](archetypes/README.md) | All 24 roles with limits and reporting lines |
+| [`template/`](template/) | The five files a bot is made of, with the questions to answer |
 
-## The five rules that matter most
-
-1. **Intake before implementation.** A bot built on assumed answers will confidently
-   do the wrong thing for months.
-2. **Bots are managers, not labourers.** They hold decisions, approvals, logins and
-   anything irreversible. Sub-agents do research, drafting and processing, and never
-   receive credentials.
-3. **Nothing sends, posts, pays, deletes, merges or deploys without an explicit yes.**
-4. **A reviewer must be a different model family from the author.** A second session
-   of the same model is not a review.
-5. **Secrets are references, never content.** Never paste a password, key or OTP into
-   a bot, a document, a repository or a chat.
-
-## Layout of a bot
-
-Each bot is one folder:
-
-```
-bots/<slug>/
-  profile.md        # who it is, what it owns, what it must not do, who it reports to
-  profile.json      # the platform's own profile record
-  settings.json     # non-secret settings, including the pinned model
-  connectors.md     # which accounts it uses (names only, never credentials)
-  routines.md       # prompts, schedules and triggers, written out in full
-  soul.md           # its voice and judgement, in its own words
-```
-
-If `soul.md` is missing, the bot can follow instructions but cannot make judgement
-calls that sound like anyone in particular. Write it.
-
-Copy `template/bot/` for each one — the five files with the questions to answer in
-order: profile, soul, connectors, routines, settings.
-
-## Licence and reuse
+## Licence
 
 MIT — see [LICENSE](LICENSE). Adapt freely, inside your organisation or outside it.
 
