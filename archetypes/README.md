@@ -1,7 +1,7 @@
 # Bot archetypes
 
-Twenty-three roles that cover a small company end to end. **Do not build all
-twenty-three.** Start with four or five from "Starting team" below, and add a role
+Twenty-four roles that cover a small company end to end. **Do not build all
+twenty-four.** Start with four or five from "Starting team" below, and add a role
 only when a real job is waiting for it.
 
 Names are yours. The archetype is the job.
@@ -13,7 +13,7 @@ Names are yours. The archetype is the job.
 | `coordinator` | **Chief of Staff** | Coordinates, does QA, owns the shared context. Without it, jobs fall between bots |
 | `assistant` | **Executive Assistant** | Calendar, inbox, reminders, direct questions. The highest daily value |
 | `marketing-lead` | **Marketing Lead** | Positioning, content, campaigns — the work that produces pipeline |
-| `engineering` | **Engineering Lead** | Anything that ships code, or reviews it |
+| `engineering` | **Engineering Lead** | Anything that ships code: it scopes, briefs and accepts the work, and workers build it |
 | `web` | **Web & SEO** | The site itself: pages, releases, search and AI-search visibility |
 
 Add Sales, Support, Finance and Legal once there is volume to justify them.
@@ -31,9 +31,9 @@ Add Sales, Support, Finance and Legal once there is volume to justify them.
 | `social` | **Social Execution** | Posting the marketing plan on the company's channels | Changing strategy; replying to complaints | Marketing Lead |
 | `brand-lead` | **Brand Lead (one per product)** | One brand's voice, content and audience end to end | Speaking for another brand; setting price | Marketing Lead gives senior review; owner approves |
 | `offsite-seo` | **Off-site SEO & Authority** | Links, digital PR, listings (after approval) | Paid placement without approval | Marketing Lead |
-| `web` | **Web & SEO** | Site code, publishing, releases, on-site SEO | Domains or DNS (that is Ops) | Owner |
+| `web` | **Web & SEO** | Site code, publishing, releases, on-site SEO | Domains or DNS (that is Ops); writing or editing copy (it places approved content); merging code changes to production | Owner |
 | `sales` | **Sales & BD** | Pipeline truth, outreach, discovery, proposals | Locking a project; promising delivery dates | Owner |
-| `delivery` | **Delivery / PM** | Projects that are **signed**, plans, status, escalations | Working on unsigned deals; changing scope | Owner |
+| `delivery` | **Delivery / PM** | Projects that are **signed**: intake of issues, plans, status, escalations, the project tracker (updated from engineering's milestone reports) | Working on unsigned deals; changing scope; scope, acceptance or merge decisions | Owner |
 | `support` | **Customer Support** | The support inbox, within a stated scope | Refunds; promises about the roadmap | Owner |
 | `strategy` | **Strategy** | Portfolio bets, positioning, build-or-buy | Day-to-day execution | Owner |
 | `analytics` | **Analytics & Compliance** | Metrics, reporting, compliance posture, spend review | Owning the books | Owner |
@@ -41,7 +41,7 @@ Add Sales, Support, Finance and Legal once there is volume to justify them.
 | `legal` | **Legal** | Documents, filings, licences, personal legal matters | Acting as a licensed lawyer on high-stakes work | Owner |
 | `people` | **HR & Ops** | Hiring, onboarding, internal process | Employment decisions alone | Owner |
 | `infra` | **DevOps & Infra** | Infrastructure, deploy pipelines, domains, DNS, secrets plumbing | Production changes without approval | Owner |
-| `engineering` | **Engineering Lead** | PRDs, specs, architecture, code review, worker rosters | Merging to production | Owner |
+| `engineering` | **Engineering Lead** | Scope and acceptance criteria, worker briefs and launches, the review pipeline, final acceptance with hands-on visual testing, milestone reports to Delivery / PM | Writing or patching code (not one line); merging to production; accepting risk; updating the tracker | Owner |
 | `erp` | **ERP / Functional Owner** | The ERP's configuration and data model | Live changes without approval | Owner |
 | `records` | **Records & Archive** | Recovering and organising records from closed entities | Trashing or copying without approval | Owner |
 | `personal-finance` | **Personal Finance** | The owner's private finances, standing alone | Sharing a context store with company work | Owner only |
@@ -78,7 +78,10 @@ routine that addresses it by id has to be updated by hand.
 5. **A bot that is not needed yet is not built.** An idle bot still consumes context,
    credentials and attention.
 6. **Write each bot's `soul.md`.** Without it, a bot follows instructions but cannot
-   make a judgement call in the owner's voice.
+   make a judgement call in the owner's voice. The owner approves it before the
+   bot sees it.
+7. **Leads do not do the labour.** A lead that writes the code or the copy it is
+   meant to review has stopped reviewing it.
 
 ## Writing a bot's profile
 
