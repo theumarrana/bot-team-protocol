@@ -1,7 +1,11 @@
 # 08 — Marketing draft, review and approval
 
 One pipeline for every brand's public work: posts, pages, emails, listings,
-ads, scripts, visuals. Read `05-names-and-brands.md` first — the brand rules are
+ads, scripts, visuals. "The owning bot" is the bot your team records as owning that
+work in its profile — for example `personal-brand`, `marketing-lead`, `social`,
+`brand-lead`, `offsite-seo` (listings) or `visual` in `archetypes/README.md`;
+with none, the owner. Drafts and reviews are sub-agent
+runs, not bots. Read `05-names-and-brands.md` first — the brand rules are
 what most of this checks.
 
 ## Before any work
@@ -37,7 +41,7 @@ brief -> first draft -> owner-bot review -> two-model review -> owner approval -
    dossier version, which models drafted and reviewed it, residual risks.
    `UNVERIFIED` claims are removed first — disclosed is not good enough.
 6. **Publish.** Only the owner, someone they named for that item, or — for site
-   content — the web bot under a written release grant (`07`).
+   content — the web bot (`web`) under a written release grant (`07`).
 
 Approval is per item. "You may post for this brand" is not approval of a post;
 an approved batch covers only the items in it, not later additions.
