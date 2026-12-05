@@ -24,8 +24,8 @@ sends, posts or pays**.
 
 - A company running several bots on a bot platform (Grok Bot shaped: each bot has a
   profile, a soul, connectors and routines).
-- A founder with one company brand and one personal brand, where the two must never
-  be mixed.
+- A founder with one company brand and one personal brand, where the line between
+  the two is a written rule — walled, or connected on stated terms.
 - Anyone who already has bots and no written rules for them.
 
 It is not a framework, a library or a hosted service. It is a protocol plus
@@ -79,7 +79,7 @@ Defaults below are placeholder slugs — rename them freely (§ Naming your bots
 | Slug | Role | Owns | Add it when |
 |---|---|---|---|
 | `sales` | Sales and BD | Pipeline truth, outreach, discovery, proposals | You sell anything with a conversation in it |
-| `delivery` | Delivery and PM | Signed projects: plans, status, escalations | You have more than one active client project |
+| `delivery` | Delivery and PM | Signed projects: intake, plans, status, escalations, the tracker | You have more than one active client project |
 | `support` | Customer Support | The support inbox, within a stated scope | Customers email you |
 
 ### Back office
@@ -98,7 +98,7 @@ Defaults below are placeholder slugs — rename them freely (§ Naming your bots
 
 | Slug | Role | Owns | Add it when |
 |---|---|---|---|
-| `engineering` | Engineering Lead | PRDs, specs, architecture, code review | You ship software |
+| `engineering` | Engineering Lead | Scope, worker briefs, the review pipeline, final acceptance — never the code itself | You ship software |
 | `infra` | DevOps and Infra | Infrastructure, deploy pipelines, domains, DNS, secrets plumbing | You run production infrastructure |
 | `erp` | ERP Functional Owner | ERP configuration and data model | You run an ERP |
 
@@ -169,7 +169,7 @@ in `template/bot/` map onto that directly:
 | File | Grok Bot equivalent |
 |---|---|
 | `profile.md` | The bot's profile description: role, ownership, limits |
-| `soul.md` | The bot's soul — voice, judgement, refusals |
+| `soul.md` | The bot's soul — voice, judgement, refusals (condense it if the profile field has a length cap) |
 | `connectors.md` | Which accounts the bot can reach, and at what access level |
 | `routines.md` | The routines and their prompts, schedules and delivery |
 | `settings.json` | Non-secret settings, including the pinned model |
@@ -188,7 +188,7 @@ Five rules carry most of the value:
 3. **Nothing sends, posts, pays, deletes, merges or deploys without an explicit
    yes** for that specific action.
 4. **A reviewer must be a different model family from the author.** A second session
-   of the same model is not a review.
+   of the same model is not a review. Only the owner merges code to production.
 5. **Secrets are references, never content.**
 
 ## Contents
@@ -202,6 +202,8 @@ Five rules carry most of the value:
 | [`protocols/04-model-routing.md`](protocols/04-model-routing.md) | Route by work type; independent review |
 | [`protocols/05-names-and-brands.md`](protocols/05-names-and-brands.md) | Naming, brand boundaries, personal data |
 | [`protocols/06-hosting-and-channels.md`](protocols/06-hosting-and-channels.md) | Hosts, channels, allowlists, shared context |
+| [`protocols/07-engineering-and-release.md`](protocols/07-engineering-and-release.md) | Engineering Lead, review pipeline, loop rule, release split |
+| [`protocols/08-marketing-review.md`](protocols/08-marketing-review.md) | Brief, draft, two-model review and per-item approval for public work |
 | [`archetypes/README.md`](archetypes/README.md) | All 24 roles with limits and reporting lines |
 | [`template/`](template/) | The five files a bot is made of, with the questions to answer |
 

@@ -15,6 +15,14 @@ cp -r template/bot/* bots/<slug>/
 | `routines.md` | Each scheduled job: prompt, schedule, delivery, failure alert | It says "runs daily" without saying what happens when it fails |
 | `settings.json` | The pinned model and non-secret settings | The model field is empty — it will then follow whatever the default is |
 
+**Souls go to the owner first.** Draft `soul.md`, have the owner approve it, and
+only then give it to the bot.
+
+**Length caps.** If the platform caps the live profile field (check the current
+limit; on Grok Bot it was 20,000 characters when this was written), keep `soul.md` as the full version in
+the repository and paste a condensed `soul-live.md` that stays under the cap and
+says where the full soul lives. Change the full one first, then re-condense.
+
 Delete a file only if you can say why in the bot's profile. An unfilled file is
 worse than a deleted one: it looks maintained.
 

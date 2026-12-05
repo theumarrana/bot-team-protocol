@@ -4,7 +4,7 @@
   "reasoningEffort": "medium",
   "notifyOnAgentUpdates": true,
   "_notes": [
-    "Pin the model: an unpinned bot silently follows whatever the default is, and the routing table quietly stops being true.",
+    "Pin the model: an unpinned bot silently follows whatever the default is, and the routing table quietly stops being true. If the platform has no per-bot pin, drop these fields and route through one shared instruction every bot loads.",
     "Never put a credential in this file. Secrets live in the platform's secret store or the host environment.",
     "reasoningEffort: raise it for architecture, legal or finance work; lower it for routine ops."
   ]

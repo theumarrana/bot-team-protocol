@@ -19,13 +19,48 @@ Every bot needs one answer to: *whose voice is this?*
 | Question | Why it matters |
 |---|---|
 | Is this the company account or the personal one? | The single most common and most damaging mix-up |
-| May the company be named on the personal account? | A rule, not a judgement call, in either direction |
+| May the company be named on the personal account? | A rule, not a judgement call, in either direction — see *Walled or connected* below |
 | Who posts on the personal account besides the owner? | Two writers on one voice is visible to readers |
 | What must never be commented on? | Politics, competitors' failures, a customer's complaint, an industry tragedy |
 | Who approves a personal post? | Always the owner, unless an editor is named |
 
 Rules go in `bots/<slug>/profile.md` and are repeated in the dossier. A bot that has
 to infer the brand boundary will eventually guess wrong in public.
+
+## Walled or connected
+
+Every pair of brands has one written setting. Decide it per pair, not once for
+the whole portfolio. Keep the full map in one owner-only record: listing a walled
+pair inside either brand's files is itself a trace. Each dossier carries only its
+own side — which brands it may reference, and how — and never names the brands
+it is walled from. A brand with no permitted references at all says "no
+cross-brand references" and nothing more.
+
+| Setting | What is allowed |
+|---|---|
+| **Walled** | Nothing: no mention, link, tag, shared footer, shared tracking or "from the same team" line |
+| **Per item** | A mention or link only with the owner's approval of that specific item |
+| **Links only** | The sites may link each other; posts and replies do not name or tag the other brand |
+| **Fully connected** | Links, mentions and tags in either direction |
+
+- **A connection is not a breach.** Once the owner allows one, reviewers and
+  brand scans must not flag it, and no brief asks for it to be removed. An
+  allowed connection does not extend to any third brand.
+- **A hard wall means never traceable**, not just never mentioned: branch names,
+  commit messages, PR bodies, metadata, tracking, log names, plans and reports
+  all count. Nothing from the walled side enters the other brand's files.
+- **No combined views across walled brands** — no joint plan, calendar, budget,
+  KPI register or report. One brand per message.
+- **Connected is not the same as promoted.** A connection can carry limits on
+  purpose. The common case: an owner employed full time elsewhere may let their
+  personal brand reference their own company as **thought leadership** — what
+  they built, learned or think — but never promote it for business: no offers,
+  pitches, pricing, calls to action or lead generation on the personal account.
+  Write the limit next to the setting, in the owner's words.
+
+When the owner changes a setting, update every place a bot reads it — profiles,
+dossiers, routines, shared instructions — in the same pass. A stale copy in one
+bot's profile is how a reversed rule keeps being enforced.
 
 ## Personal data
 

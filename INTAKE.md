@@ -25,10 +25,14 @@ generic voice that reads as marketing filler.
 
 1. Does one exist, separate from the company? Under what name?
 2. Which channels, and who else posts there?
-3. Where is the line between the personal brand and the company brand — may the
-   company be named on the personal account, or not?
-4. What topics are off limits, and what must never be commented on?
-5. Who approves a personal post: the owner, always, or an editor?
+3. Where is the line between the personal brand and the company brand? For each
+   pair of brands: walled, per item, links only, or fully connected
+   (`protocols/05-names-and-brands.md`)?
+4. Is the owner employed elsewhere, or bound by any contract that limits what the
+   personal brand may say about the company — for example, thought leadership
+   only, never promotion or lead generation?
+5. What topics are off limits, and what must never be commented on?
+6. Who approves a personal post: the owner, always, or an editor?
 
 *Why:* the most damaging failure in this kit is a bot that posts the company brand
 on a personal account, or comments as the owner on a sensitive thread.
@@ -92,7 +96,11 @@ in it.
 
 1. Which work must be reviewed before it is used, published or merged?
 2. Which model families are available to you, and which may act as reviewer?
+   Which model is senior enough to give the final sign-off on designs and code?
 3. Who signs off work that goes to a customer?
+4. Who merges code to production? (This kit's answer is the owner alone.) Does
+   approved site content get a standing release path, or an approval each time?
+5. Is there an always-on machine where sub-agents can run headless?
 
 *Why:* the independence rule (reviewer from a different family than the author)
 only works if you can name two families you actually have access to.

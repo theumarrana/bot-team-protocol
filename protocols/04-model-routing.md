@@ -21,10 +21,14 @@ put a model in this table you have not run once.
 
 1. **Coding and architecture** — checked by a model from a **different family** from
    the author before it is merged or shown as final. A second session of the same
-   model is not a review.
-2. **Marketing, including visuals** — reviewed by **two** models: one from a
-   different family, and one more senior than the author. Visual reviewers must be
-   able to see images.
+   model is not a review. The full pipeline is in `07-engineering-and-release.md`.
+2. **Marketing, including visuals** — reviewed by **two distinct** models, neither of
+   them the author: one from a different family, and one more senior than the
+   author. Visual reviewers must be able to see images. The pipeline is in
+   `08-marketing-review.md`.
+
+Reviewers also check the brand rules in `05-names-and-brands.md` — and must not
+flag a connection the owner has allowed.
 
 A review that returns no findings on work with obvious problems is a failed review,
 not a pass. Seed a known defect and check the reviewer catches it.
@@ -42,6 +46,29 @@ Route the confidential class to a provider you would defend in a client
 conversation. If no such provider exists, the work is done by a human — not by a
 cheaper model.
 
+The data rule overrides cost. If a task mixes classes, strip or anonymise the
+sensitive part first, or run the whole task on a provider cleared for it.
+
+## Handing work to a sub-agent
+
+Bots manage; sub-agents do the hands-on work (`02-operating-rules.md`, rule 1).
+Offloading it to headless coding or writing agents on an always-on worker
+machine keeps the bots' own usage, and cost, down.
+
+- **Where.** One named, always-on worker machine, with a working folder per bot
+  and task. A named fallback only when it is unreachable. Installers and admin
+  prompts need the owner.
+- **When.** Skip it for a task that takes a step or two.
+- **Brief.** Goal, input files or facts, constraints (including the data rule),
+  the exact output file, and the check for success. No secrets in the brief.
+- **Run headless**, writing into the task folder.
+- **Review the output yourself** before using or showing it. If it falls short,
+  retry once with a sharper brief; if it still falls short, move up a tier.
+- **Log** the model used and the result in the task notes.
+
+A sub-agent never sends, posts, pays, deletes, merges or deploys, and never
+receives a credential.
+
 ## Rules
 
 1. **Independence is by family**, not by product name. Two models from one maker are
@@ -51,6 +78,8 @@ cheaper model.
 3. **Escalation is announced and recorded** — which role needed it, and why the
    cheap route was insufficient.
 4. **Pin the model per bot** in `settings.json`. An unpinned bot silently follows
-   whatever the default is, and the routing table quietly stops being true.
+   whatever the default is, and the routing table quietly stops being true. If the
+   platform has no per-bot pin, keep this table in one shared instruction every bot
+   loads, and pin the model per sub-agent run instead.
 5. **Review the routing every few weeks.** Models change price and capability faster
    than org charts.
