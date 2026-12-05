@@ -1,10 +1,14 @@
 # Template
 
-Copy this per bot. One folder per bot, five files, filled in this order.
+Copy this once per bot you chose to import, not for the whole catalogue. One folder
+per bot, five files, filled in this order. Use the bot's chosen name everywhere,
+and point any reference to a bot you did not import at the owner or the bot that
+covers it.
 
 ```bash
-mkdir -p bots/<slug>
-cp -r template/bot/* bots/<slug>/
+SLUG=your-chosen-slug
+mkdir -p bots && mkdir "bots/$SLUG" && cp -r template/bot/* "bots/$SLUG/"
+# the second mkdir fails if that bot already exists, so nothing is overwritten
 ```
 
 | File | Fill it with | Wrong if |

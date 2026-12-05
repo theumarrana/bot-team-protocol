@@ -8,12 +8,16 @@ How code gets built when the bots manage the work and sub-agents do it. Read
 | Authority | Owns | Never |
 |---|---|---|
 | Owner | Scope approval, priority, risk acceptance (security, scalability, data), production merges and deploys, deadlocks, policy exceptions | — |
-| Engineering Lead (bot) | Intake, scope packet and acceptance criteria, model picks, one brief per run, worker launch, live checks of the repo, PR head and base, CI and evidence, the findings ledger, the loop rule, final acceptance, milestone reports | Writing or patching code, tests or config (not one line); fixing a failed acceptance itself; reviewing work it briefed; merging to production; deploying; accepting risk; updating the tracker |
+| Engineering Lead (`engineering`) | Intake, scope packet and acceptance criteria, model picks, one brief per run, worker launch, live checks of the repo, PR head and base, CI and evidence, the findings ledger, the loop rule, final acceptance, milestone reports | Writing or patching code, tests or config (not one line); fixing a failed acceptance itself; reviewing work it briefed; merging to production; deploying; accepting risk; updating the tracker |
 | Producer worker (sub-agent) | The approved work on a development branch, committed and pushed after each meaningful step, with runnable checks | Reviewing or merging its own work; building on an unapproved design |
 | Reviewer worker (different family) | Adversarial review, a YAGNI scope check, verifying each fix | Self-review, scope changes, production merge |
 | Senior reviewer (strongest reasoning model) | The design sign-off and the final "production-ready" call | Drafting, merging, breaking deadlocks |
-| Project-management bot | Intake of issues on active projects; the project tracker, updated from the Engineering Lead's milestone reports | Scope, acceptance or merge decisions |
-| Infrastructure bot | Hosting, domains, DNS | Application review or merge |
+| Project-management bot (`delivery`) | Intake of issues on active projects; the project tracker, updated from the Engineering Lead's milestone reports | Scope, acceptance or merge decisions |
+| Infrastructure bot (`infra`) | Hosting, domains, DNS | Application review or merge |
+
+Slugs are the defaults from `archetypes/README.md`; use your own names. If a
+bot role is not in your team, the owner does its part — the worker and reviewer
+rows are sub-agents, not bots, and always exist.
 
 The Engineering Lead may edit only docs and status files: scope packets,
 briefs, ledgers, handoffs, reports. Investigation is read-only, to feed a brief.
@@ -115,8 +119,8 @@ When unsure, classify up and say so in the brief.
 
 | Lane | Covers | Path to production |
 |---|---|---|
-| **Site content** | Pages, articles, copy and images the owner has approved item by item (`08`), placed on a marketing site with no template, config, form, tracking or redirect change | A written hand-off from the marketing owner; a worker places it; different-family review; staging; visual and technical audits. Then the owner merges to production — or the web bot does, if the owner granted that in writing in its chat (`02`) — and the live page is verified |
+| **Site content** | Pages, articles, copy and images the owner has approved item by item (`08`), placed on a marketing site with no template, config, form, tracking or redirect change | A written hand-off from the marketing lead (`marketing-lead`, or that brand's `brand-lead`); a worker places it; different-family review; staging; visual and technical audits. Then the owner merges to production — or the web bot does, if the owner granted that in writing in its chat (`02`) — and the live page is verified |
 | **Code** | Templates, components, build config, redirects, forms, consent and tags, new sites, and anything touching application code, data, auth or payments | This protocol's pipeline. **Only the owner merges production**, and only the owner accepts security risk |
 
-The web bot places content; it does not write or edit it. A placement that
-needs a wording change goes back to the marketing owner.
+The web bot (`web`) places content; it does not write or edit it. A placement
+that needs a wording change goes back to the marketing lead.

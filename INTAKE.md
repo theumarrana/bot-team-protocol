@@ -39,11 +39,19 @@ on a personal account, or comments as the owner on a sensitive thread.
 
 ## 3. The team
 
-1. Which archetypes from `archetypes/README.md` do you want? Start with four or
-   five, not twenty.
-2. What is each one called? (Names are yours; roles come from the archetypes.)
-3. Who reports to whom, and who is the single coordinator?
+1. Which bots do you want? The setup assistant first lists every role in
+   `archetypes/README.md` with what it does, what it needs and what it depends
+   on, then asks. Start with four or five, not twenty.
+2. Any chosen bot that depends on, or reports to, a role you did not choose: add
+   that role, or does the owner stand in for it?
+3. Who reports to whom, and who coordinates — a coordinator bot, or the owner?
 4. Which surfaces are shared between bots, and who owns each?
+5. What is each bot in the final selection called — the default name, or your
+   own? (Names are yours; roles come from the archetypes.)
+
+The full procedure is *Importing only the bots you need* in
+`archetypes/README.md`. Only the chosen bots are built, and every reporting line
+and handoff in the team's files resolves to the owner or a built bot.
 
 *Why:* two bots on one inbox or one social account is the most common operational
 failure, and it cannot be fixed later without an incident.

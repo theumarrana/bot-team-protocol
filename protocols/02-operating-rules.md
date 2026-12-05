@@ -57,7 +57,7 @@ A bot may move work to *Reviewed*. Only the implementor's approval moves it to
 *Released*.
 
 Code and site content release differently. The one standing permission this kit
-allows: the owner may grant the web bot, in writing in its own chat, the right to
+allows: the owner may grant the web bot (`web`), in writing in its own chat, the right to
 release content the owner has **already approved item by item** once its audits
 pass. Anything touching code, data, auth or payments is merged to production by
 the owner alone, and only the owner accepts security risk. See

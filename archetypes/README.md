@@ -31,7 +31,7 @@ Add Sales, Support, Finance and Legal once there is volume to justify them.
 | `social` | **Social Execution** | Posting the marketing plan on the company's channels | Changing strategy; replying to complaints | Marketing Lead |
 | `brand-lead` | **Brand Lead (one per product)** | One brand's voice, content and audience end to end | Speaking for another brand; setting price | Marketing Lead gives senior review; owner approves |
 | `offsite-seo` | **Off-site SEO & Authority** | Links, digital PR, listings (after approval) | Paid placement without approval | Marketing Lead |
-| `web` | **Web & SEO** | Site code, publishing, releases, on-site SEO | Domains or DNS (that is Ops); writing or editing copy (it places approved content); merging code changes to production | Owner |
+| `web` | **Web & SEO** | Site code, publishing, releases, on-site SEO | Domains or DNS (that is `infra`, or the owner if not imported); writing or editing copy (it places approved content); merging code changes to production | Owner |
 | `sales` | **Sales & BD** | Pipeline truth, outreach, discovery, proposals | Locking a project; promising delivery dates | Owner |
 | `delivery` | **Delivery / PM** | Projects that are **signed**: intake of issues, plans, status, escalations, the project tracker (updated from engineering's milestone reports) | Working on unsigned deals; changing scope; scope, acceptance or merge decisions | Owner |
 | `support` | **Customer Support** | The support inbox, within a stated scope | Refunds; promises about the roadmap | Owner |
@@ -50,6 +50,96 @@ Add Sales, Support, Finance and Legal once there is volume to justify them.
 A single-product company does not need brand leads. A company with two or three
 distinct products usually needs one per product, because a single social bot writing
 for three brands produces one blended voice that fits none of them.
+
+## Needs and dependencies
+
+What each bot needs before it can work, and which bots it leans on. **Depends
+on** means the bot cannot do its job properly without that role (or the owner
+standing in for it). **Works with** means it hands work to or takes work from
+that role when both exist.
+
+| Slug | Default name | Needs (accounts and tools) | Depends on | Works with |
+|---|---|---|---|---|
+| `coordinator` | Chief of Staff | Team chat, the shared context store | — | Every bot except `personal-finance` |
+| `assistant` | Executive Assistant | Calendar, email (draft), reminders | — | `coordinator` |
+| `personal-brand` | Personal Brand Lead | Personal social accounts (draft), the personal brand dossier | — | `community`, `visual` |
+| `community` | Community Engagement | Personal social accounts (act, per approval) | `personal-brand` | — |
+| `visual` | Visual Production | Image and video tools, asset storage | `personal-brand` or `social` (reports to) | `marketing-lead`, `brand-lead` (briefs) |
+| `marketing-lead` | Marketing Lead | Brand dossiers, analytics (read), a sub-agent worker | — | `social`, `offsite-seo`, `web`, `brand-lead`, `visual` |
+| `social` | Social Execution | Company social accounts, a scheduler (draft) | `marketing-lead` | `visual` |
+| `brand-lead` | Brand Lead | That brand's social and email accounts, its dossier | `marketing-lead` for senior review | `visual`, `web` |
+| `offsite-seo` | Off-site SEO & Authority | An SEO tool, email (draft) | `marketing-lead` | `web` |
+| `web` | Web & SEO | Site repositories, hosting deploys, analytics | — | `marketing-lead` (content), `engineering` (code lane), `infra` (DNS) |
+| `research` | Research & Synthesis | Web search, a document store | — | Whoever asked |
+| `sales` | Sales & BD | CRM, email (draft), calendar | — | `marketing-lead`, `delivery`, `legal` |
+| `delivery` | Delivery / PM | Project tracker, meetings, documents | — | `engineering` (milestones), `sales`, `support` |
+| `support` | Customer Support | The support inbox | — | `engineering` or `delivery` for fixes |
+| `strategy` | Strategy | Documents, analytics (read) | — | `analytics` |
+| `analytics` | Analytics & Compliance | Analytics, finance (read) | — | `finance` |
+| `finance` | Finance Ops | Accounting and invoicing, bank (read) | — | `analytics`, `legal`, `erp` |
+| `legal` | Legal | Documents, e-signature (draft) | — | `finance`, `sales` |
+| `people` | HR & Ops | HR system, calendar | — | `assistant` |
+| `infra` | DevOps & Infra | Hosting, DNS registrar, the secret store | — | `web`, `engineering` |
+| `engineering` | Engineering Lead | Repositories, CI, a sub-agent worker machine | — | `delivery` (milestones), `infra`, `web` |
+| `erp` | ERP / Functional Owner | The ERP | — | `finance` |
+| `records` | Records & Archive | Archive storage, old mailboxes (read) | — | — |
+| `personal-finance` | Personal Finance | Personal bank and card accounts (read) | — | None, by design: it stands alone |
+
+## Importing only the bots you need
+
+A setup assistant configuring this kit for someone follows these steps, in
+order, before it creates anything:
+
+1. **Show the catalogue.** List every role above: what it does (from *The full
+   set*), what it needs, what it depends on and works with. Point out the
+   starting team.
+2. **Ask which to import.** Any number; do not assume the full set. The
+   coordinator is recommended, not required — without it, the owner coordinates.
+   For `brand-lead`, ask which products need one; each instance gets its own
+   slug.
+3. **Check dependencies.** For each chosen bot, check its *Depends on* column
+   and its *Reports to* line in *The full set*. If that role was not chosen, say
+   so and offer two options: add it, or have the owner stand in. Repeat the
+   check for every role added this way. `personal-finance` never routes through
+   another bot, even when the coordinator is chosen.
+4. **Settle shared surfaces.** Where two chosen bots need the same account, name
+   one acting owner (§3, question 4); the other may only read or draft.
+5. **Ask about names.** For every bot in the final selection, including any added
+   in step 3: keep the default slug and display name, or use a custom one? Check
+   custom names against *Renaming*. Every slug must be unique in the team and
+   must not already exist under `bots/` — copying the template over an existing
+   folder overwrites that bot.
+6. **Restate the team** in one table — role, slug, display name, reports to —
+   plus, for each reporting line or handoff that pointed at a role not chosen,
+   who receives it instead (the owner, or a named chosen bot). Build only after
+   the user confirms.
+7. **Build only the chosen bots**, one `bots/<slug>/` folder each, copying the
+   template once per bot.
+8. **Apply names everywhere.** Use the chosen slug in ids and folders and the
+   chosen display name in prose, in every place that bot is referenced:
+   profiles, souls, routines, connectors, handoffs, and the team's own copy of
+   the protocols where they name a role ("the Engineering Lead", "the
+   project-management bot", "the web bot").
+   The protocols name roles, not bots — map each to your team:
+
+   | Protocols say | Default slug |
+   |---|---|
+   | Engineering Lead | `engineering` |
+   | project-management bot | `delivery` |
+   | infrastructure bot | `infra` |
+   | web bot | `web` |
+   | marketing lead | `marketing-lead`, or that brand's `brand-lead` |
+   | the owning bot (`08`) | whichever chosen bot owns that work |
+
+   A role nobody was chosen for maps to the owner.
+9. **Leave no dangling references.** Before finishing, check that every
+   reporting line, routing rule, handoff and routine in the configured team
+   resolves to the owner or a built bot. This catalogue stays as it is; the rule
+   covers the team's own files.
+
+Keep the table from step 6 in the intake answers. When a role is added later,
+run steps 3 to 9 again for it and update the references that pointed at its
+stand-in.
 
 ## Renaming
 

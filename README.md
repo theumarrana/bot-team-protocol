@@ -52,7 +52,7 @@ Defaults below are placeholder slugs — rename them freely (§ Naming your bots
 
 | Slug | Role | Owns | Add it when |
 |---|---|---|---|
-| `coordinator` | Chief of Staff | Coordination, QA, shared context, connector setup, advice between roles | Always — it is the one that stops work falling between bots |
+| `coordinator` | Chief of Staff | Coordination, QA, shared context, connector setup, advice between roles | Almost always — it stops work falling between bots. Without it, the owner coordinates |
 | `assistant` | Executive Assistant | Calendar, logistics, inbox after approval, direct questions, reminders | You have more than a handful of meetings a week |
 
 ### Brand and content
@@ -119,13 +119,22 @@ INTAKE  →  team of bots  →  routines  →  approvals  →  done
 1. **Intake.** [`INTAKE.md`](INTAKE.md) asks about your company, personal brand,
    team, surfaces, data rules, approvals, platforms and review. Nothing is built
    until the hard-floor sections are answered.
-2. **Choose and name your bots** from the table above.
+2. **Choose and name your bots** from the table above. A setup assistant lists
+   every role with what it needs and depends on, asks which to import and what to
+   call each one, then builds only those
+   ([*Importing only the bots you need*](archetypes/README.md#importing-only-the-bots-you-need)).
 3. **Build each one** from [`template/bot/`](template/bot/) — five files.
 4. **Connect accounts** by name, never by secret. The owner signs in.
 5. **Add routines** only for work that genuinely repeats, each with a schedule, a
    delivery target, a failure alert and a kill switch.
 
 ## Quick start
+
+With an assistant: clone the repository, then ask it to *"set up this bot team
+for me"*. It should run the intake, show the bot catalogue, and ask which bots
+to import and what to name them before it creates anything.
+
+By hand:
 
 ```bash
 git clone https://github.com/theumarrana/bot-team-protocol.git
@@ -134,12 +143,13 @@ cd bot-team-protocol
 # 1. Answer the questionnaire, in your own document
 $EDITOR INTAKE.md
 
-# 2. Create your first bot
-mkdir -p bots/coordinator
-cp -r template/bot/* bots/coordinator/
+# 2. Create each bot you chose, under the slug you chose (a new, unused one)
+SLUG=your-chosen-slug
+mkdir -p bots && mkdir "bots/$SLUG" && cp -r template/bot/* "bots/$SLUG/"
+# the second mkdir fails if that bot already exists, so nothing is overwritten
 
 # 3. Fill it in — profile before soul, connectors before routines
-$EDITOR bots/coordinator/profile.md
+$EDITOR "bots/$SLUG/profile.md"
 ```
 
 Then read [`protocols/02-operating-rules.md`](protocols/02-operating-rules.md) before
@@ -158,7 +168,8 @@ The slugs above are defaults, chosen to be obvious rather than clever. Rename th
 - **Pick names you can say in a meeting** without explaining them.
 
 If you rename, update the bot's folder, its `profile.md`, and anything that
-addresses it by id. Full guidance: [`protocols/05-names-and-brands.md`](protocols/05-names-and-brands.md).
+addresses it by name or id — souls, routines, handoffs and your copy of the
+protocols. Full guidance: [`protocols/05-names-and-brands.md`](protocols/05-names-and-brands.md).
 
 ## Built for Grok Bot
 
