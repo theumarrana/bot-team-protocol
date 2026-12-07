@@ -96,6 +96,12 @@ produces neither.
 2. Where do they talk to you — which chat platform, which channels, private or shared?
 3. Is there a shared context store, and who may write to it?
 4. Who is allowed to talk to the bots — a named allowlist, or anyone in the workspace?
+5. Does each bot have its own computer for sub-agent runs, and may your local
+   machine be used as the backup?
+6. Where does each brand's work get stored: personal cloud storage for the
+   personal brand, the company drive for company work, or something else?
+7. How do you test on mobile: a cloud phone on demand, or your own phone through
+   screen mirroring?
 
 *Why:* an open workspace plus an approval-free bot is remote control for everyone
 in it.
@@ -108,7 +114,7 @@ in it.
 3. Who signs off work that goes to a customer?
 4. Who merges code to production? (This kit's answer is the owner alone.) Does
    approved site content get a standing release path, or an approval each time?
-5. Is there an always-on machine where sub-agents can run headless?
+5. Can sub-agents run headless on each bot's own computer (see §7)?
 
 *Why:* the independence rule (reviewer from a different family than the author)
 only works if you can name two families you actually have access to.

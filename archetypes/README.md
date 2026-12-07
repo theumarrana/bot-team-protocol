@@ -80,7 +80,7 @@ that role when both exist.
 | `legal` | Legal | Documents, e-signature (draft) | — | `finance`, `sales` |
 | `people` | HR & Ops | HR system, calendar | — | `assistant` |
 | `infra` | DevOps & Infra | Hosting, DNS registrar, the secret store | — | `web`, `engineering` |
-| `engineering` | Engineering Lead | Repositories, CI, a sub-agent worker machine | — | `delivery` (milestones), `infra`, `web` |
+| `engineering` | Engineering Lead | Repositories, CI, its own computer for sub-agent runs | — | `delivery` (milestones), `infra`, `web` |
 | `erp` | ERP / Functional Owner | The ERP | — | `finance` |
 | `records` | Records & Archive | Archive storage, old mailboxes (read) | — | — |
 | `personal-finance` | Personal Finance | Personal bank and card accounts (read) | — | None, by design: it stands alone |
@@ -169,7 +169,7 @@ routine that addresses it by id has to be updated by hand.
    credentials and attention.
 6. **Write each bot's `soul.md`.** Without it, a bot follows instructions but cannot
    make a judgement call in the owner's voice. The owner approves it before the
-   bot sees it.
+   bot sees it. Keep it to character; procedures go in the bot's `protocol.md`.
 7. **Leads do not do the labour.** A lead that writes the code or the copy it is
    meant to review has stopped reviewing it.
 

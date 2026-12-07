@@ -62,6 +62,25 @@ When the owner changes a setting, update every place a bot reads it — profiles
 dossiers, routines, shared instructions — in the same pass. A stale copy in one
 bot's profile is how a reversed rule keeps being enforced.
 
+## Where files are stored
+
+Storage follows the brand, not the bot.
+
+- **Personal-brand work** goes to the owner's personal cloud storage. If that is
+  reached through the owner's local machine, the bot does it there under the
+  backup rules in `06-hosting-and-channels.md`, not by copying the owner's
+  account onto its own computer.
+- **Company work** goes to the company's shared drive.
+- Until the folders exist, keep work in a project folder on the bot's own
+  computer and copy the deliverables across once they do. Write the decision in
+  the bot's `protocol.md`.
+
+## Keep brand rules generic
+
+Shared protocols and skills state brand rules in general terms (walled,
+connected, per item). The specific brands, people and settings live in the
+owner-only record and each brand's dossier, never in a file every bot loads.
+
 ## Personal data
 
 - **Personal finance, health and family data get their own bot**, with the strictest
