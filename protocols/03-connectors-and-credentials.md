@@ -23,6 +23,20 @@
 6. **Reconnect deliberately.** When an account breaks, re-authorise it by name, one
    at a time, with the implementor present.
 
+## Shared and bot-level settings
+
+Many platforms let the owner set connectors, vault items and skills once for all
+bots, and again per bot.
+
+- **Bot-level settings only add.** A bot-level connector, vault item or skill sits
+  on top of the shared ones. Do not switch a shared one off to scope a single bot;
+  that removes it from every bot.
+- **Not every connector has a bot-level option.** Some are shared or nothing.
+  Record which ones, and scope those by the bot's `connectors.md` and its rules.
+- **Move bot-specific items down.** A skill or vault item only one bot uses belongs
+  at that bot's level, not in the shared set every bot loads. Plan the move, one
+  bot at a time.
+
 ## Connector inventory (fill this in)
 
 | Surface | Account | Owner bot | Access | Others with access |

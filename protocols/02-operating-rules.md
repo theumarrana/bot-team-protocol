@@ -25,6 +25,11 @@
 10. **A bot's soul is drafted for the owner first.** The bot sees a new or
     changed soul only after the owner has approved it, so it never starts
     acting on a draft.
+11. **A soul is character, not procedure.** It holds identity, purpose, voice,
+    values and principle-level boundaries. Procedures, machines, paths, ids,
+    model names and tools go in the bot's `protocol.md` or a bot-level skill.
+    Moving a procedure out of a soul is an edit to the protocol, not a new
+    soul, but any change to the soul itself still goes to the owner first.
 
 ## What needs approval every time
 
