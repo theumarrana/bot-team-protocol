@@ -61,6 +61,9 @@ The Engineering Lead's own check, after every review gate, never instead of one:
    screen, the key flows end to end including error and empty states, mobile
    and desktop widths, console and network errors. For an API, CLI or job: the
    same flows exercised and their output recorded.
+   Mobile checks run on a real phone: a cloud phone started on demand and
+   released afterwards, or the owner's own phone through screen mirroring. Never
+   an emulator on a fixed machine, and never a device that has been retired.
 4. **Accepted** — write the record and link it from the PR. **Rejected** — each
    failure becomes a finding and goes back to a worker. The lead never fixes it.
 
@@ -86,7 +89,7 @@ finding. Tests and evidence are still required for "trivial" changes.
 - One development branch per project. Commit **and push** after each
   meaningful step, so nothing lives only on one machine and the owner can follow
   it. Pushing is not merging.
-- Push access comes from the worker machine's own sign-in, set up by the owner.
+- Push access comes from the bot's own computer's sign-in, set up by the owner.
   It is never put in a brief, and it reaches the development branch only.
 - The staging merge is done by the role the owner names at intake — the owner,
   unless they say otherwise — and only with a PR body that carries the scope,

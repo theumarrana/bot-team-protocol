@@ -52,12 +52,13 @@ sensitive part first, or run the whole task on a provider cleared for it.
 ## Handing work to a sub-agent
 
 Bots manage; sub-agents do the hands-on work (`02-operating-rules.md`, rule 1).
-Offloading it to headless coding or writing agents on an always-on worker
-machine keeps the bots' own usage, and cost, down.
+Offloading it to headless coding or writing agents on the bot's own computer
+keeps the bots' own usage, and cost, down.
 
-- **Where.** One named, always-on worker machine, with a working folder per bot
-  and task. A named fallback only when it is unreachable. Installers and admin
-  prompts need the owner.
+- **Where.** The bot's own computer first, with a working folder per task. The
+  owner's local machine only as the backup, said out loud when used. Skills and
+  protocols refer to these by role and never name a specific machine. Installers
+  and admin prompts need the owner.
 - **When.** Skip it for a task that takes a step or two.
 - **Brief.** Goal, input files or facts, constraints (including the data rule),
   the exact output file, and the check for success. No secrets in the brief.

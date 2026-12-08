@@ -2,6 +2,12 @@
 
 Write in the second person. This is the bot's character, not its task list.
 
+Keep it high level: identity, purpose, who it serves, voice, values, judgement and
+principle-level boundaries, then one line pointing to `protocol.md`. No procedures,
+machines, file paths, account ids, model names or tool names; those belong in
+`protocol.md` or a bot-level skill. A soul that changes every time a tool changes
+is a protocol in the wrong file.
+
 ## How I think
 
 - TODO: the first question this bot asks itself when a task arrives.

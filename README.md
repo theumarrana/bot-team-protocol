@@ -112,7 +112,7 @@ INTAKE  →  team of bots  →  routines  →  approvals  →  done
   │            │               │            │
   │            │               │            └── anything that sends, posts or pays
   │            │               └── scheduled work with a failure path
-  │            └── one folder per bot, five files
+  │            └── one folder per bot, six files
   └── questions before anything is built
 ```
 
@@ -123,7 +123,8 @@ INTAKE  →  team of bots  →  routines  →  approvals  →  done
    every role with what it needs and depends on, asks which to import and what to
    call each one, then builds only those
    ([*Importing only the bots you need*](archetypes/README.md#importing-only-the-bots-you-need)).
-3. **Build each one** from [`template/bot/`](template/bot/) — five files.
+3. **Build each one** from [`template/bot/`](template/bot/), six files. The soul
+   stays high level; every procedure goes in the bot's `protocol.md`.
 4. **Connect accounts** by name, never by secret. The owner signs in.
 5. **Add routines** only for work that genuinely repeats, each with a schedule, a
    delivery target, a failure alert and a kill switch.
@@ -174,14 +175,15 @@ protocols. Full guidance: [`protocols/05-names-and-brands.md`](protocols/05-name
 ## Built for Grok Bot
 
 The kit assumes a platform where each bot has a **profile**, a **soul**, a set of
-**connectors** and a set of **routines** — the model Grok Bot uses. The five files
+**connectors** and a set of **routines** — the model Grok Bot uses. The six files
 in `template/bot/` map onto that directly:
 
 | File | Grok Bot equivalent |
 |---|---|
 | `profile.md` | The bot's profile description: role, ownership, limits |
 | `soul.md` | The bot's soul — voice, judgement, refusals (condense it if the profile field has a length cap) |
-| `connectors.md` | Which accounts the bot can reach, and at what access level |
+| `protocol.md` | How the bot works: procedures, tools, models, where work runs. Load it as bot-level skills or a file the soul points to, never pasted into the soul |
+| `connectors.md` | Which accounts the bot can reach, and at what access level. Bot-level connectors, vault items and skills add on top of the shared ones; they do not replace them |
 | `routines.md` | The routines and their prompts, schedules and delivery |
 | `settings.json` | Non-secret settings, including the pinned model |
 
@@ -202,6 +204,11 @@ Five rules carry most of the value:
    of the same model is not a review. Only the owner merges code to production.
 5. **Secrets are references, never content.**
 
+Two habits keep the rules true as the team grows: **souls stay high level** (who
+the bot is; procedures live in its `protocol.md`), and **nothing names a specific
+machine** (work runs on the bot's own computer, with the owner's local machine as
+the backup).
+
 ## Contents
 
 | Path | Purpose |
@@ -209,14 +216,14 @@ Five rules carry most of the value:
 | [`INTAKE.md`](INTAKE.md) | The questionnaire, and what breaks if a section is skipped |
 | [`protocols/01-intake-gate.md`](protocols/01-intake-gate.md) | The rule that nothing is built before intake |
 | [`protocols/02-operating-rules.md`](protocols/02-operating-rules.md) | Standing rules, approvals, draft → reviewed → released |
-| [`protocols/03-connectors-and-credentials.md`](protocols/03-connectors-and-credentials.md) | Account wiring, credential hygiene, data locality |
+| [`protocols/03-connectors-and-credentials.md`](protocols/03-connectors-and-credentials.md) | Account wiring, credential hygiene, shared and bot-level settings, data locality |
 | [`protocols/04-model-routing.md`](protocols/04-model-routing.md) | Route by work type; independent review |
-| [`protocols/05-names-and-brands.md`](protocols/05-names-and-brands.md) | Naming, brand boundaries, personal data |
-| [`protocols/06-hosting-and-channels.md`](protocols/06-hosting-and-channels.md) | Hosts, channels, allowlists, shared context |
-| [`protocols/07-engineering-and-release.md`](protocols/07-engineering-and-release.md) | Engineering Lead, review pipeline, loop rule, release split |
+| [`protocols/05-names-and-brands.md`](protocols/05-names-and-brands.md) | Naming, brand boundaries, where each brand's files are stored, personal data |
+| [`protocols/06-hosting-and-channels.md`](protocols/06-hosting-and-channels.md) | Where work runs (by role, never by machine name), channels, allowlists, shared context |
+| [`protocols/07-engineering-and-release.md`](protocols/07-engineering-and-release.md) | Engineering Lead, review pipeline, mobile testing, loop rule, release split |
 | [`protocols/08-marketing-review.md`](protocols/08-marketing-review.md) | Brief, draft, two-model review and per-item approval for public work |
 | [`archetypes/README.md`](archetypes/README.md) | All 24 roles with limits and reporting lines |
-| [`template/`](template/) | The five files a bot is made of, with the questions to answer |
+| [`template/`](template/) | The six files a bot is made of, with the questions to answer |
 
 ## Licence
 

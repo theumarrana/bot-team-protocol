@@ -2,10 +2,16 @@
 
 ## Where bots run
 
-- **One primary host.** Write down which machine or service it is, and the working
-  directory each bot uses.
-- **A named fallback**, used only when the primary is unreachable — and say so when
-  you use it.
+- **Each bot's own computer is the primary host**, for the bot and for the
+  sub-agents it runs.
+- **The owner's local machine is the backup**, used only when the bot's own
+  computer cannot do the job (it is unreachable, or the work needs something only
+  the owner's machine has, such as the owner's personal cloud storage). Say so
+  when you use it.
+- **Refer to machines by role, never by name.** Skills, protocols and souls say
+  "the bot's own computer" or "the owner's local machine". Which physical machine
+  that is lives in the platform's settings, so replacing a machine never means
+  editing every skill.
 - **Installs and admin prompts need the implementor.** A bot may prepare a command;
   it may not run an installer or accept an elevated prompt on its own.
 - **Secrets live on the host**, in the platform's secret store or environment. Not
