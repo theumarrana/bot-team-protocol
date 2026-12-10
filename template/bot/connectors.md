@@ -15,5 +15,5 @@ or in any other file.
 
 ## What this bot cannot reach
 
-- TODO: the accounts it must never touch, even read-only. Being explicit here stops
+- TODO(implementor): the accounts it must never touch, even read-only. Being explicit here stops
   a future session from "helpfully" expanding scope.
