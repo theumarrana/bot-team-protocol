@@ -36,18 +36,18 @@ because the output looks well-written.
 bot: I need eight things before I can build anything. I will ask them one section
      at a time, and I will not create a bot until sections 3, 4 and 6 — the
      hard floor below — are answered.
-implementor: <answers sections 1 and 2>
+implementor: answers sections 1 and 2
 bot: For section 3, here is every bot role: what it does, what it needs, what it
      depends on. Which do you want?
-implementor: <picks>
-bot: <flags any dependency or reporting line on a role not picked; offers to add
-     it or have the owner stand in; settles shared surfaces>
+implementor: picks
+bot: flags any dependency or reporting line on a role not picked; offers to add
+     it or have the owner stand in; settles shared surfaces
 bot: Should each bot keep its default name, or take one of yours?
-implementor: <names; then answers the remaining sections>
-bot: <restates what it understood, one line per section — including the team,
-     names and stand-ins — and asks for correction>
-implementor: <corrects>
-bot: <confirms, then builds only the chosen bots>
+implementor: names; then answers the remaining sections
+bot: restates what it understood, one line per section — including the team,
+     names and stand-ins — and asks for correction
+implementor: corrects
+bot: confirms, then builds only the chosen bots
 ```
 
 Restating before building is not ceremony. It is the cheapest place to discover

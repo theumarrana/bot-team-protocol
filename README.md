@@ -224,6 +224,30 @@ the backup).
 | [`protocols/08-marketing-review.md`](protocols/08-marketing-review.md) | Brief, draft, two-model review and per-item approval for public work |
 | [`archetypes/README.md`](archetypes/README.md) | All 24 roles with limits and reporting lines |
 | [`template/`](template/) | The six files a bot is made of, with the questions to answer |
+| [`HISTORY.md`](HISTORY.md) | Dated decisions, newest first. Not current truth — kept so the reasons survive |
+| [`tools/validate.py`](tools/validate.py) | The check CI runs: required files, slug parity, dead links, unfilled placeholders, secrets |
+
+## Contributing
+
+Run the validator before opening a pull request — CI runs the same thing:
+
+```bash
+python3 tools/validate.py
+```
+
+It checks that every required file exists, that the README catalogue and the
+archetype table list the same bots, that every relative link resolves, that no
+unfilled placeholder — angle-bracket or double-brace — reached a shipped document,
+and that no secret-shaped string is committed. `template/` is exempt from the placeholder check,
+because placeholders are its contents.
+
+Two conventions it enforces, both learned the hard way:
+
+- **Unknowns get a marked `TODO(implementor):`**, never an invented value. A guess
+  reads as a decision to whoever implements it next.
+- **History goes in [`HISTORY.md`](HISTORY.md), not in this file.** A README that
+  accumulates dated narrative stops being usable by the person rebuilding under
+  pressure — which is the person it exists for.
 
 ## Licence
 

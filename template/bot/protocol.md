@@ -5,13 +5,13 @@ Everything operational lives here or in a bot-level skill, never in the soul.
 
 ## Standing procedures
 
-- TODO: each recurring task, as steps: trigger, inputs, steps, output, where the
+- TODO(implementor): each recurring task, as steps: trigger, inputs, steps, output, where the
   output goes, who approves it.
 
 ## Tools, models and accounts
 
-- TODO: the tools and connectors this bot uses, by name only (no credentials).
-- TODO: the model routing for its sub-agent runs, if it differs from the team table.
+- TODO(implementor): the tools and connectors this bot uses, by name only (no credentials).
+- TODO(implementor): the model routing for its sub-agent runs, if it differs from the team table.
 
 ## Where work runs
 
@@ -24,7 +24,7 @@ Everything operational lives here or in a bot-level skill, never in the soul.
 
 ## Storage
 
-- TODO: where this bot's files go, decided by brand (see
+- TODO(implementor): where this bot's files go, decided by brand (see
   `protocols/05-names-and-brands.md`, *Where files are stored*).
 
 ## Testing on devices
